@@ -1,36 +1,64 @@
 #include <SFML/Graphics.hpp>
 
+#include"Player.h"
+#include"Enemy.h"
+
 int main()
 {
+	//INITALIZE
+
 	sf::ContextSettings settings;
 	settings.antialiasingLevel = 10;
-	sf::RenderWindow window(sf::VideoMode(800, 600), "RPG");
-	sf::CircleShape shape(50.0f, 4);
-	shape.setFillColor(sf::Color::Green);
-	shape.setPosition(sf::Vector2f(100, 100));
-	shape.setOutlineThickness(10);
-	shape.setOutlineColor(sf::Color::White);
+	sf::RenderWindow window(sf::VideoMode(1920, 1080), "RPG", sf::Style::Default, settings);
+	window.setVerticalSyncEnabled(true);
 
-	sf::RectangleShape shape2(sf::Vector2f(200, 1));
-	shape2.setPosition(sf::Vector2f(200, 400));
-	shape2.setFillColor(sf::Color::Cyan);
-	//shape2.setOutlineThickness(5);
-	//shape2.setOutlineColor(sf::Color::Yellow);
-	shape2.setOrigin(shape2.getSize() / 2.0f);
-	shape2.setRotation(180);
+	Player player;
+	player.initialize();
+	Enemy skeleton;
+	skeleton.initialize();
+
+	///INITIALIZE
+
+	//-------------------------------------------------------LOAD----------------------------------------------------------------
+
+	player.load();
+	skeleton.load();
+
+	sf::Clock clock;
+
+	//------------------------------------------------------/LOAD----------------------------------------------------------------
+
+	//Main Game Loop
 
 	while (window.isOpen()) {
+
+		//-------------------------------------------------------UPDATE----------------------------------------------------------
+
+		sf::Time deltaTimeTimer = clock.restart();
+		float deltaTime = deltaTimeTimer.asMilliseconds();
+
 		sf::Event event;
 		while (window.pollEvent(event)) {
 			if (event.type == sf::Event::Closed) {
 				window.close();
 			}
-			window.clear(sf::Color::Black);
-			window.draw(shape);
-			window.draw(shape2);
-			window.display();
-		}
-	}
+			}
+			
+		skeleton.update(deltaTime);
+		player.update(deltaTime, skeleton);
 
+		//------------------------------------------------------/UPDATE----------------------------------------------------------
+	
+		//-------------------------------------------------------DRAW------------------------------------------------------------
+
+			window.clear(sf::Color::Black);
+			player.draw(window);
+			skeleton.draw(window);
+			window.display();
+
+		 //------------------------------------------------------/DRAW------------------------------------------------------------
+
+		}
+	
 		return 0;
 }

@@ -1,32 +1,20 @@
-# Prerequisites
-*.d
+#include<iostream>
+#include<cstdlib>
+#include<ctime>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+const int SIZE = 1000;
 
-# Precompiled Headers
-*.gch
-*.pch
+int main() {
+	int arr[SIZE] = { 1 }, product;
+	
+	for (int i = 2; i < SIZE; i++) {
+		product = 2;
+		while (product < SIZE) {
+			arr[product] = 0;
+			product *= i;
+		}
+	}
 
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Visual Studio
-*.vs
-
-# Build
-Build
+	return 0;
+}
